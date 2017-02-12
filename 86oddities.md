@@ -23,7 +23,7 @@ this topic was presented in 2011 at [Hashdays](http://code.google.com/p/corkami/
  Their logical order is not the alphabetic one: In the CPU, they're encoded in the A, C, D, B order:
   for example, `inc eax` is encoded `40`, `inc ecx` is encoded `41`, and so on...
 
- https://corkami.googlecode.com/svn/wiki/pics/x86_regorder.png
+ ![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_regorder.png)
 
 ## instruction length
 
@@ -58,14 +58,14 @@ However, it's possible to almost reach that limit with legitimate operations:
                     23df067e                                              07e06df23h
                              89abcdef:                                                 0efcdab89h
 ```
-https://corkami.googlecode.com/svn/wiki/pics/x86_15bop_64b.gif
+![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_15bop_64b.gif)
 
  - it's also possible in 16 bits:
 ```
 f0 2e 66 67 818418 67452301 efcdab89: lock add dword cs:[+ ebx + 001234567h](eax), 089abcdefh
 ```
 
-https://corkami.googlecode.com/svn/wiki/pics/x86_15bop_16b.png
+![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_15bop_16b.png)
 
 VirtualPC has been known to be incorrectly ignoring the 15 bytes limit.
 
@@ -124,7 +124,7 @@ d9eb: fldpi
    cr0 = 080010031h (under XP)
 ```
 
-https://corkami.googlecode.com/svn/wiki/pics/x86_regs.gif
+![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_regs.gif)
 
 ## GS
 
@@ -194,7 +194,7 @@ which has the potential to break trivial logic analyzers:
 
 it makes it the first Add and Multiply opcode, as `al = ah ** operand + al`.
 
-https://corkami.googlecode.com/svn/wiki/pics/x86_aad.gif
+![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_aad.gif)
 
 ```
 
@@ -211,7 +211,7 @@ Similar logic for `aam`:
  - it's officially defined with 10/0ah, but it just works with any byte.
  - it's a division, and quotient and remainder go to `ah` and `al` respectively.
 
-https://corkami.googlecode.com/svn/wiki/pics/x86_aam.gif
+![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_aam.gif)
 
 ```
 al = 3ah
@@ -224,7 +224,7 @@ d403: aam 3
 
 ## bswap
 
-https://corkami.googlecode.com/svn/wiki/pics/x86_bswap.gif
+![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_bswap.gif)
 
 `bswap` is **officially undefined** on WORDS. In **reality**, it just clears the register, unexpectedly.
 ```
@@ -243,7 +243,7 @@ but some tools might still show obsolete warnings about it.
 
 ## crc32
 
-https://corkami.googlecode.com/svn/wiki/pics/x86_crc32.gif
+![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_crc32.gif)
 
 The `crc32` opcode implements the full algorithm with a single operation, however, it's not the commonly used CRC32 (used in Zip), but actually the CRC-32C (Castagnoli CRC-32), which uses a different polynomial.
 
@@ -267,7 +267,7 @@ It's still usable independently as a checksum, and is actually used in network p
 ```
  by the usual standards, it should have been decoded as `mov [cr0` instead, which would be invalid.
 
-https://corkami.googlecode.com/svn/wiki/pics/x86_cr0.png
+![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_cr0.png)
 
  - `mov <reg32>, <selector>` is officially MOV, (not MOVZX) yet it modifies the full DWORD from a WORD. (the upper word is supposedly undefined on CPUs older (or equal) to Pentium, but it's zero on a Pentium anyway). In any case, the upper word is null on modern CPUs.
 ```
@@ -276,11 +276,11 @@ https://corkami.googlecode.com/svn/wiki/pics/x86_cr0.png
 => eax = 0000001bh (xp)
 ```
 
-https://corkami.googlecode.com/svn/wiki/pics/x86_movcs.gif
+![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_movcs.gif)
 
 ## push
 
-https://corkami.googlecode.com/svn/wiki/pics/x86_push.gif
+![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_push.gif)
 
 Even though selectors are WORDS-sized registers, like standard registers such as AX, they're not pushed on the stack the same way.
 ```
@@ -301,7 +301,7 @@ no other word is changed.
 
 ## movbe
 
-https://corkami.googlecode.com/svn/wiki/pics/x86_movbe.gif
+![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_movbe.gif)
 
 
  - `movbe` (MOV Big Endian) is a recent opcode equivalent to `mov + bswap`, but only to/from memory.
@@ -353,7 +353,7 @@ It makes `lzcnt` an odd exception-less AMD detector (for now): besides, with a n
 
 ## sal
 
-https://corkami.googlecode.com/svn/wiki/pics/x86_sal.gif
+![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_sal.gif)
 
 
 Shift Arithmetic Left (the opcode with modRM 110) is identical to SHL (opcode with modRM 100), and is usually encoded directly as SHL: this means that assemblers always generates the SHL opcode, so SAL is sometimes totally ignored by disassemblers/emulators/...
@@ -375,7 +375,7 @@ It's informally called SAL, because it's technically a different opcode (in hex)
 
 ## salc
 
-https://corkami.googlecode.com/svn/wiki/pics/x86_salc.gif
+![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_salc.gif)
 
 
  - `salc` is sometimes written `setalc`
@@ -406,7 +406,7 @@ and on the following opcodes:
 
 ### XP bug
 
-https://corkami.googlecode.com/svn/wiki/pics/x86_lockxp.gif
+![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_lockxp.gif)
 
 `lock:` is wrongly parsed by Windows XP:
  1. Upon an exception, XP tries to determine whether it should be an INVALID LOCK SEQUENCE or just an ILLEGAL INSTRUCTION
@@ -428,7 +428,7 @@ On the other hand, `lock:prefetch` is wrongly handled by Windows 7. It's an ille
 even more exceptional, the OS patches the opcode: executing `f0:0f 0d 00` turns it into `f0:0f 1f 00`.
 ## smsw
 
-https://corkami.googlecode.com/svn/wiki/pics/x86_smsw.gif
+![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_smsw.gif)
 
  - returns CR0 value (WORD or DWORD)
  - unprivileged, unlike `mov eax, cr0`: it's an old 286 instructions, while `mov cr0` is only present in 386 and later.
@@ -474,7 +474,7 @@ f7c8 44332211: test eax, 11223344h
 
 ## IceBP
 
-https://corkami.googlecode.com/svn/wiki/pics/x86_icebp.gif
+![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_icebp.gif)
 
 
  - like `salc`, `IceBP` is undocumented by Intel, but not by AMD, and supported by Intel tools.
@@ -491,7 +491,7 @@ f1: IceBp
 
 ## rdtscp
 
-https://corkami.googlecode.com/svn/wiki/pics/x86_rdtscp.gif
+![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_rdtscp.gif)
 
 `rdtscp` is a recent opcode that just returns the usual `rdtsc` result to eax/edx, and also changes ECX: it's  _loaded with the low-order 32-bits of IA32_TSC_AUX MSR_ ... which means most of the time, 0.
 
@@ -504,7 +504,7 @@ https://corkami.googlecode.com/svn/wiki/pics/x86_rdtscp.gif
 
 ## hint nop
 
-https://corkami.googlecode.com/svn/wiki/pics/x86_hintnopmem.gif
+![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_hintnopmem.gif)
 
  - `hint nop` is officially documented by Intel as opcode `0f 1f`, but it's actually available on range `0f 19-1f`.
  - as one would expect from a `nop`, it never triggers an exception, even when referencing an invalid address.
@@ -524,7 +524,7 @@ https://corkami.googlecode.com/svn/wiki/pics/x86_hintnopmem.gif
 
 ## 16b flow
 
-https://corkami.googlecode.com/svn/wiki/pics/x86_pushret.gif
+![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_pushret.gif)
 
  - call, jumps, return, loops can either jump to 32b or 16b via the `66:` prefix.
  - there is no official way to disassemble a return to word : `small retn`, `retn word`, `retn.w`...
@@ -560,7 +560,7 @@ xadd ecx, eax
 prefetch [eax](esi])
 ```
 
-https://corkami.googlecode.com/svn/wiki/pics/x86_oldpath.gif
+![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_oldpath.gif)
 
 ## future opcodes
 
@@ -622,7 +622,7 @@ _64b:
 
 Since there are some opcodes specific to 32 bits mode (arpl, ...), and others specific to 64 bits mode (movsxd, ...), the same hex data can lead to completely different disassembly, just because CS is different at the start.
 
-https://corkami.googlecode.com/svn/wiki/pics/x86_96b.gif
+![image](https://raw.githubusercontent.com/angea/wiki_old/master/pics/x86_96b.gif)
 
 # acknowledgements
 
