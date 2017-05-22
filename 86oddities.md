@@ -146,7 +146,7 @@ And, at any point of execution:
  - `smsw`, `sidt`, `str`, `sgdt` will return different values depending on the OS.
  - `sldt`, `lsl`, `str` might return different values if execution takes place in a virtual machine.
 
-These values are currently being collected in the [[Initial Values|Initial Values page]].
+These values are currently being collected in the [[Initial Values]].
 
 # specific
 
